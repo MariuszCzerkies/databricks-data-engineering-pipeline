@@ -1,0 +1,5 @@
+bundle:
+  name: databricks-data-engineering-pipeline
+
+include:
+  - resources/*.yml

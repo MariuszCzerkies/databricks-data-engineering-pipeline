@@ -1,0 +1,46 @@
+resources:
+  jobs:
+    bronze_and_silver_transformation:
+      name: bronze_and_silver_transformation
+      tasks:
+        - task_key: bronze_orders_ingestion
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../notebooks/02_bronze_ingestion.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: silver_transformation
+          depends_on:
+            - task_key: bronze_orders_ingestion
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../notebooks/03_silver_transformation.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: gold_transformation
+          depends_on:
+            - task_key: silver_transformation
+          disabled: false
+          email_notifications: {}
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.gold_transformation_sdp.id}
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      max_concurrent_runs: 1
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      timeout_seconds: 0
+      trigger:
+        file_arrival:
+          url: /Volumes/main/bronze/landing/orders/
+        pause_status: UNPAUSED
+      webhook_notifications: {}

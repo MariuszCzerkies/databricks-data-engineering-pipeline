@@ -1,0 +1,15 @@
+resources:
+  pipelines:
+    gold_transformation_sdp:
+      name: gold_transformation_sdp
+      libraries:
+        - glob:
+            include: ../transformations/**
+      catalog: main
+      channel: CURRENT
+      continuous: false
+      parent_path: /Workspace/Users/czerkiesmariusz@gmail.com
+      photon: true
+      root_path: ../transformations
+      schema: gold_sdp
+      serverless: true
